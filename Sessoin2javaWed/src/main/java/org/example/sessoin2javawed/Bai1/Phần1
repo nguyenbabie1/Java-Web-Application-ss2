@@ -1,0 +1,11 @@
+Trong MyWebAppInitializer.java, việc cấu hình DispatcherServlet]
+với mapping "/api/*" khiến servlet này chỉ xử lý các request có
+tiền tố /api/, do đó khi truy cập /welcome thì request không đi
+qua Spring MVC mà bị Tomcat trả về 404. Sau khi sửa mapping
+thành "/" để DispatcherServlet nhận toàn bộ request,
+luồng xử lý đã đi vào Spring nhưng vẫn không hoạt
+động do lỗi trong WebConfig.java: annotation @ComponentScan(basePackages = "com.demo.service")
+chỉ quét package service mà không quét package chứa @Controller (thường là com.demo.controller),
+dẫn đến Spring không tìm thấy controller để ánh xạ URL, khiến request /welcome không được xử lý.
+Vì vậy, nếu chỉ sửa lỗi mapping mà không sửa component scan thì ứng dụng vẫn không chạy được,
+do dù request đã vào DispatcherServlet nhưng không có controller nào được đăng ký để xử lý.

@@ -1,0 +1,24 @@
+1. Vì sao error login dùng Request Scope?
+Thông báo lỗi đăng nhập chỉ cần tồn tại trong 1 lần request (submit form).
+Nếu dùng request scope:
+Hiển thị 1 lần → refresh sẽ mất → đúng yêu cầu UX
+Nếu dùng session scope:
+Lỗi sẽ bị giữ lại nhiều request
+Người dùng login đúng vẫn thấy lỗi cũ
+Kết luận:
+Error message phải dùng Request Scope
+
+2. Vì sao totalViewCount dùng Application Scope?
+Application scope là dùng chung toàn hệ thống
+Mọi user đều thấy cùng 1 giá trị
+Nếu dùng session:
+User A: thấy 3
+User B: thấy 1
+dữ liệu bị chia nhỏ
+Kết luận:
+Phải dùng Application Scope để chia sẻ toàn hệ thống
+fix code: synchronized (application) {
+             Integer count = (Integer) application.getAttribute("totalViewCount");
+             if (count == null) count = 0;
+             application.setAttribute("totalViewCount", count + 1);
+         }

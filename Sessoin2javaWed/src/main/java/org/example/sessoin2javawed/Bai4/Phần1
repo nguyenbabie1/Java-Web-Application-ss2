@@ -1,0 +1,26 @@
+Phần 1 — security_report.md (viết gọn)
+1. XSS là gì? Vì sao <c:out> an toàn hơn ${}
+
+XSS (Cross-Site Scripting) là lỗ hổng cho phép chèn và thực thi mã JavaScript độc hại trên trình duyệt người dùng thông qua dữ liệu đầu vào.
+
+Khi dùng ${keyword}, dữ liệu được render trực tiếp ra HTML mà không được escape. Nếu người dùng nhập <script>alert(1)</script>, trình duyệt sẽ thực thi đoạn script này.
+
+Ngược lại, <c:out value="${keyword}"/> sẽ tự động escape các ký tự đặc biệt như <, >, ", '. Khi đó chuỗi <script>alert(1)</script> sẽ được hiển thị thành dạng text (&lt;script&gt;alert(1)&lt;/script&gt;) và không bị thực thi. Vì vậy <c:out> an toàn hơn trong trường hợp hiển thị dữ liệu do người dùng nhập.
+
+2. Khác nhau giữa <c:if> và <c:choose>
+
+<c:if> dùng cho điều kiện đơn lẻ, chỉ có một nhánh xử lý.
+
+<c:choose> hoạt động giống cấu trúc if–else if–else trong Java, cho phép xử lý nhiều trường hợp khác nhau bằng <c:when> và <c:otherwise>.
+
+Trong bài này:
+
+Phần “Giá vé” có hai trường hợp (miễn phí hoặc có giá) nên nên dùng <c:choose> để rõ ràng.
+Phần “Vé còn lại” có nhiều điều kiện (hết vé, sắp hết, còn nhiều) nên bắt buộc dùng <c:choose> để xử lý đầy đủ các nhánh.
+3. Vai trò của <c:url>
+
+<c:url> giúp tạo URL đúng với context path của ứng dụng một cách tự động.
+
+Nếu hardcode href="/events/1/book" thì khi deploy ứng dụng dưới context path khác (ví dụ /ticketing), link sẽ bị sai và không hoạt động.
+
+Khi dùng <c:url value="/events/${event.id}/book"/>, JSP sẽ tự động thêm context path (ví dụ /ticketing/events/1/book), đảm bảo URL luôn đúng независимо môi trường deploy.

@@ -1,0 +1,9 @@
+| # | Vị trí                                   | Loại vấn đề      | Mô tả hậu quả                                                                                           |
+| - | ---------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
+| 1 | `<%! private int requestCounter = 0; %>` | Race Condition   | Biến dùng chung giữa nhiều request → nhiều user truy cập đồng thời sẽ bị sai giá trị, không thread-safe |
+| 2 | `<% for(...) { %>`                       | Logic trong View | JSP chứa logic Java → vi phạm nguyên tắc MVC (View phải “ngu”), khó bảo trì                             |
+| 3 | `<%= student.getName() %>`               | Không dùng EL    | Trộn Java vào HTML → code khó đọc, không tận dụng Spring binding                                        |
+| 4 | In dữ liệu user trực tiếp                | XSS              | Nếu name chứa `<script>` → bị inject script, nguy hiểm bảo mật                                          |
+| 5 | `<!-- comment -->`                       | Sai loại comment | HTML comment vẫn render ra client → lộ logic nội bộ                                                     |
+| 6 | Expression thiếu `;` hoặc code sai       | Lỗi cú pháp JSP  | Có thể gây compile error JSP hoặc runtime error                                                         |
+| 7 | if/else bằng scriptlet                   | Code smell       | Làm JSP dài, khó debug, không chuẩn hiện đại                                                            |
